@@ -9,68 +9,139 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
 
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Create Capacitor project
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Create Android project
         run: |
-          mkdir -p www
-          cat > package.json <<'EOF'
-          {
-            "name": "mns-ai",
-            "version": "1.0.0",
-            "private": true,
-            "scripts": {},
-            "dependencies": {
-              "@capacitor/core": "^6.2.0",
-              "@capacitor/android": "^6.2.0",
-              "@capacitor/cli": "^6.2.0"
-            }
+          mkdir -p app/src/main/java/com/manassofficeille/mnsai
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "MNSAI"
+          include(":app")
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application' version '8.6.1' apply false
+              id 'org.jetbrains.kotlin.android' version '2.0.21' apply false
           }
           EOF
 
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.manassofficeille.mnsai",
-            "appName": "MNS AI",
-            "webDir": "www",
-            "server": {
-              "url": "https://mns-ifwk97bgb-manassofficeille33.vercel.app",
-              "cleartext": false
-            }
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+
+          android {
+              namespace 'com.manassofficeille.mnsai'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.manassofficeille.mnsai'
+                  minSdk 23
+                  targetSdk 28
+                  versionCode 2
+                  versionName '1.1'
+              }
           }
           EOF
 
-          echo '<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>' > www/index.html
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <application
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
+                  android:label="MNS AI"
+                  android:usesCleartextTraffic="false">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
 
-      - name: Install dependencies
-        run: npm install
+          cat > app/src/main/java/com/manassofficeille/mnsai/MainActivity.kt <<'EOF'
+          package com.manassofficeille.mnsai
 
-      - name: Add Android
-        run: npx cap add android
+          import android.app.Activity
+          import android.os.Bundle
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import android.webkit.WebChromeClient
+          import android.webkit.WebSettings
+          import android.webkit.WebResourceRequest
 
-      - name: Sync Android
-        run: npx cap sync android
+          class MainActivity : Activity() {
+              private lateinit var webView: WebView
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+
+                  webView = WebView(this)
+                  webView.settings.javaScriptEnabled = true
+                  webView.settings.domStorageEnabled = true
+                  webView.settings.loadsImagesAutomatically = true
+                  webView.settings.cacheMode = WebSettings.LOAD_DEFAULT
+                  webView.webViewClient = object : WebViewClient() {
+                      override fun shouldOverrideUrlLoading(
+                          view: WebView,
+                          request: WebResourceRequest
+                      ): Boolean {
+                          return false
+                      }
+                  }
+                  webView.webChromeClient = WebChromeClient()
+                  setContentView(webView)
+                  webView.loadUrl("https://mns-ifwk97bgb-manassofficeille33.vercel.app/")
+              }
+
+              override fun onBackPressed() {
+                  if (webView.canGoBack()) {
+                      webView.goBack()
+                  } else {
+                      super.onBackPressed()
+                  }
+              }
+          }
+          EOF
 
       - name: Build APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MNS-AI-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
