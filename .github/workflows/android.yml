@@ -3,15 +3,13 @@ name: Build MNS AI Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -25,21 +23,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Prepare Capacitor project
+      - name: Create Capacitor project
         run: |
           mkdir -p www
-          cp index.html www/index.html
-
           cat > package.json <<'EOF'
           {
             "name": "mns-ai",
             "version": "1.0.0",
             "private": true,
+            "scripts": {},
             "dependencies": {
               "@capacitor/core": "^6.2.0",
-              "@capacitor/android": "^6.2.0"
-            },
-            "devDependencies": {
+              "@capacitor/android": "^6.2.0",
               "@capacitor/cli": "^6.2.0"
             }
           }
@@ -56,6 +51,8 @@ jobs:
             }
           }
           EOF
+
+          echo '<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>' > www/index.html
 
       - name: Install dependencies
         run: npm install
