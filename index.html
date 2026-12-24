@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080811"><meta name="description" content="MNS AI — Your world. Your intelligence.">
+<title>MNS AI — Your world. Your intelligence.</title>
+<style>
+:root{--bg:#080811;--panel:#11111f;--panel2:#17172a;--text:#f6f4ff;--muted:#a5a2bb;--line:#29263f;--purple:#9b5cff;--blue:#4c8dff;--glow:rgba(155,92,255,.24)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(87,48,157,.27),transparent 38%),radial-gradient(ellipse at 0% 35%,rgba(38,77,160,.13),transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}button,a{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.06em;font-size:21px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#a45cff,#416dff);display:grid;place-items:center;box-shadow:0 0 28px var(--glow);font-size:14px}.nav{display:flex;gap:22px;align-items:center}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.nav a:hover{color:white}.lang{border:1px solid var(--line);background:#11111c;color:#eee;border-radius:10px;padding:9px 12px}.hero{text-align:center;padding:84px 0 45px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #40305f;background:rgba(115,72,180,.12);color:#c9a9ff;padding:8px 13px;border-radius:99px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#a66bff;box-shadow:0 0 12px #a66bff}.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.04;letter-spacing:-.055em;margin:24px auto 17px;max-width:850px}.gradient{background:linear-gradient(90deg,#fff 15%,#c49aff 52%,#73a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px;margin:0 auto}.prompt{max-width:720px;margin:32px auto 0;background:rgba(18,18,32,.92);border:1px solid #393151;border-radius:18px;padding:13px;box-shadow:0 15px 60px rgba(0,0,0,.28),0 0 35px rgba(123,77,210,.1)}.prompt textarea{width:100%;resize:vertical;min-height:66px;background:transparent;border:0;outline:0;color:white;padding:9px;font:inherit}.prompt-bottom{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 2px}.hint{font-size:12px;color:#88849e}.primary{border:0;border-radius:11px;padding:11px 17px;color:white;font-weight:700;background:linear-gradient(110deg,#8d4fe8,#426fe8);box-shadow:0 5px 22px rgba(113,79,220,.25)}.section{padding:45px 0 78px}.section-head{text-align:center;margin-bottom:25px}.section-head h2{font-size:29px;margin:0 0 9px}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,23,43,.96),rgba(13,13,24,.96));border-radius:17px;padding:20px;min-height:164px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#7651b6;box-shadow:0 12px 35px rgba(90,57,150,.13)}.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(157,91,255,.22),rgba(67,118,255,.17));border:1px solid #49356a;font-size:20px;margin-bottom:16px}.card h3{font-size:16px;margin:0 0 7px}.card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:12px;color:#c7a7ff;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.bottom{border-top:1px solid var(--line);padding:24px 0 34px;color:#77738e;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{max-width:720px;margin:0 auto 25px;border:1px solid #3a3152;background:rgba(30,24,48,.7);border-radius:12px;padding:13px 16px;color:#bdb6d2;font-size:12px;line-height:1.6;text-align:center}.mobile-menu{display:none}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:65px}.nav{gap:12px}.nav a{display:none}}@media(max-width:430px){.wrap{padding:0 16px}.top{height:66px}.hero{padding-top:55px}.hero p{font-size:15px}.grid{gap:10px}.card{padding:15px;min-height:160px}.section-head h2{font-size:25px}.hint{max-width:150px;line-height:1.4}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand"><div class="mark">MNS</div><span>MNS <span class="gradient">AI</span></span></div><nav class="nav"><a href="#tools" data-en="Explore tools" data-ar="اكتشف الخدمات" data-fr="Découvrir">Explore tools</a><a href="#about" data-en="About" data-ar="حول المنصة" data-fr="À propos">About</a><select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="ar">AR</option><option value="fr">FR</option></select></nav></header>
+<main class="wrap"><section class="hero"><div class="eyebrow"><span class="dot"></span><span data-en="ONE PLATFORM · MANY POSSIBILITIES" data-ar="منصة واحدة · إمكانيات بلا حدود" data-fr="UNE PLATEFORME · MILLE POSSIBILITÉS">ONE PLATFORM · MANY POSSIBILITIES</span></div><h1 data-en-html="Your world.<br><span class='gradient'>Your intelligence.</span>" data-ar-html="عالمك.<br><span class='gradient'>ذكاؤك الاصطناعي.</span>" data-fr-html="Votre monde.<br><span class='gradient'>Votre intelligence.</span>">Your world.<br><span class="gradient">Your intelligence.</span></h1><p data-en="A creative AI workspace for ideas, images, video, music and more. All in one place." data-ar="مساحة ذكاء اصطناعي للإبداع والأفكار والصور والفيديو والموسيقى وأكثر، في مكان واحد." data-fr="Un espace IA créatif pour vos idées, images, vidéos, musique et plus encore.">A creative AI workspace for ideas, images, video, music and more. All in one place.</p><div class="prompt"><textarea id="idea" placeholder="Describe what you want to create…" aria-label="Your idea"></textarea><div class="prompt-bottom"><span class="hint" data-en="AI generation connections will be added in the next phase." data-ar="سيتم ربط خدمات التوليد في المرحلة القادمة." data-fr="Les connexions IA seront ajoutées à la prochaine étape.">AI generation connections will be added in the next phase.</span><button class="primary" id="startChat" data-en="Start AI chat →" data-ar="ابدأ المحادثة ←" data-fr="Démarrer le chat →">Start AI chat →</button></div></div></section>
+<div class="notice" id="about" data-en="MNS AI preview — this is the first interface prototype. AI tools are clearly marked as coming soon until real providers are securely connected." data-ar="نسخة تجريبية من MNS AI — هذه هي الواجهة الأولية. الخدمات ستصبح متاحة بعد ربط مزودي الذكاء الاصطناعي بشكل آمن." data-fr="Aperçu MNS AI — première maquette de l’interface. Les outils seront activés après connexion sécurisée aux fournisseurs IA.">MNS AI preview — this is the first interface prototype. AI tools are clearly marked as coming soon until real providers are securely connected.</div>
+<section class="section" id="tools"><div class="section-head"><h2 data-en="Everything starts here" data-ar="كل شيء يبدأ من هنا" data-fr="Tout commence ici">Everything starts here</h2><p data-en="Choose a workspace to bring your next idea to life." data-ar="اختر الخدمة لتحويل فكرتك إلى واقع." data-fr="Choisissez un outil pour donner vie à votre idée.">Choose a workspace to bring your next idea to life.</p></div><div class="grid">
+<article class="card"><div class="ico">✦</div><h3>AI Chat</h3><p data-en="Ask questions, brainstorm and write." data-ar="اسأل، ابتكر الأفكار واكتب النصوص." data-fr="Posez des questions et rédigez.">Ask questions, brainstorm and write.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">▧</div><h3>AI Image</h3><p data-en="Create and edit images from ideas." data-ar="أنشئ الصور وعدّلها انطلاقاً من أفكارك." data-fr="Créez et modifiez des images.">Create and edit images from ideas.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">▶</div><h3>AI Video</h3><p data-en="Turn concepts and images into video." data-ar="حوّل الأفكار والصور إلى فيديو." data-fr="Transformez vos idées en vidéo.">Turn concepts and images into video.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">♫</div><h3>AI Music</h3><p data-en="Explore beats, songs and sound ideas." data-ar="استكشف الإيقاعات والأغاني والأفكار الصوتية." data-fr="Explorez les beats et la musique.">Explore beats, songs and sound ideas.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">◉</div><h3>AI Voice</h3><p data-en="Text-to-speech and voice workflows." data-ar="تحويل النص إلى صوت وأدوات الصوت." data-fr="Synthèse vocale et outils audio.">Text-to-speech and voice workflows.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">⌘</div><h3>AI Code</h3><p data-en="Build, understand and improve code." data-ar="أنشئ الأكواد وافهمها وطوّرها." data-fr="Créez et améliorez du code.">Build, understand and improve code.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">文</div><h3 data-en="Translation" data-ar="الترجمة" data-fr="Traduction">Translation</h3><p data-en="Translate across multiple languages." data-ar="ترجم بين لغات متعددة." data-fr="Traduisez entre plusieurs langues.">Translate across multiple languages.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+<article class="card"><div class="ico">▤</div><h3 data-en="Documents" data-ar="المستندات" data-fr="Documents">Documents</h3><p data-en="Work with files, summaries and notes." data-ar="اشتغل على الملفات والملخصات والملاحظات." data-fr="Travaillez sur fichiers et résumés.">Work with files, summaries and notes.</p><span class="tag" data-en="Coming soon" data-ar="قريباً" data-fr="Bientôt">Coming soon</span></article>
+</div></section>
+<section class="section" id="chat" style="padding-top:0">
+<div class="prompt" style="max-width:760px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+<strong data-en="MNS AI Chat" data-ar="دردشة MNS AI" data-fr="Chat MNS AI">MNS AI Chat</strong>
+<span class="tag" id="chatStatus">API connection required</span>
+</div>
+<div id="messages" aria-live="polite" style="min-height:80px;max-height:340px;overflow:auto;padding:8px;color:#eee;font-size:14px;line-height:1.7">
+<p style="color:#a5a2bb" data-en="Connect your private API key on the hosting platform to activate the assistant." data-ar="للتفعيل، خاص إضافة مفتاح API سري في إعدادات الاستضافة." data-fr="Ajoutez votre clé API privée dans l’hébergement pour activer l’assistant.">Connect your private API key on the hosting platform to activate the assistant.</p>
+</div>
+<textarea id="chatInput" placeholder="اكتب سؤالك هنا..." aria-label="Chat message"></textarea>
+<div class="prompt-bottom">
+<span class="hint" data-en="Never paste your API key in this chat." data-ar="ما تلصقش مفتاح API هنا." data-fr="Ne collez jamais votre clé API ici.">Never paste your API key in this chat.</span>
+<button class="primary" id="sendChat">إرسال</button>
+</div>
+</div>
+</section>
+</main><footer class="wrap bottom"><span>© 2026 MNS AI</span><span data-en="Your world. Your intelligence." data-ar="عالمك. ذكاؤك." data-fr="Votre monde. Votre intelligence.">Your world. Your intelligence.</span><span>Preview v0.1</span></footer>
+<script>
+const lang=document.getElementById('lang');
+function setLang(v){
+ document.documentElement.lang=v;document.documentElement.dir=v==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-'+v+']').forEach(el=>{el.textContent=el.getAttribute('data-'+v)});
+ document.querySelectorAll('[data-'+v+'-html]').forEach(el=>{el.innerHTML=el.getAttribute('data-'+v+'-html')});
+ document.getElementById('idea').placeholder={en:'Describe what you want to create…',ar:'صف ما الذي تريد إنشاءه…',fr:'Décrivez ce que vous souhaitez créer…'}[v];
+}
+lang.addEventListener('change',e=>setLang(e.target.value));
+document.getElementById('startChat').addEventListener('click',()=>document.getElementById('chat').scrollIntoView({behavior:'smooth'}));
+document.getElementById('explore')?.addEventListener('click',()=>document.getElementById('tools').scrollIntoView({behavior:'smooth'}));
+const messages=document.getElementById('messages'), input=document.getElementById('chatInput'), send=document.getElementById('sendChat');
+function addMessage(role,text){
+ const p=document.createElement('p');p.style.cssText='padding:10px 12px;border:1px solid #29263f;border-radius:12px;background:#11111f;margin:8px 0;white-space:pre-wrap';
+ p.textContent=(role==='user'?'أنت: ':'MNS AI: ')+text;messages.appendChild(p);messages.scrollTop=messages.scrollHeight;
+}
+async function sendMessage(){
+ const message=input.value.trim();if(!message)return;
+ input.value='';addMessage('user',message);send.disabled=true;send.textContent='...';
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'تعذر الاتصال بالخدمة');
+  addMessage('assistant',data.reply);
+ }catch(err){addMessage('assistant','ما قدرناش نجاوبو دابا. تأكد أن المشروع منشور وأن مفتاح GROQ_API_KEY مضاف في إعدادات الاستضافة. التفاصيل: '+err.message);}
+ finally{send.disabled=false;send.textContent='إرسال';}
+}
+send.addEventListener('click',sendMessage);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+</script></body></html>
